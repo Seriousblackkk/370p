@@ -1,0 +1,15 @@
+{% if rescue_teams %}
+  {% for team in rescue_teams %}
+    <div class="entry">
+      <span class="badge" style="background:rgba(255,170,0,.1);color:var(--am);border:1px solid rgba(255,170,0,.3)">Rescue Team</span>
+      <div class="etitle">🚁 {{ team.team_name | e }}</div>
+      <span class="chip">📍 {{ (team.place_name or 'Unknown') | e }}</span>
+      {% if team.phone %}<span class="chip">📞 {{ team.phone | e }}</span>{% endif %}
+      <span class="chip" style="color:var(--am)">
+        🤝 {{ team.volunteer_count }} volunteer{{ 's' if team.volunteer_count != 1 else '' }}
+      </span>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="empty">🚁 No rescue teams yet.</div>
+{% endif %}

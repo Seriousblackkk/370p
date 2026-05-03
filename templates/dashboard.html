@@ -1,0 +1,28 @@
+{% extends "base.html" %} {% block nav_content %}
+
+<div class="uinfo">{{ username }} · <span>{{ display_role }}</span></div>
+<a href="/?logout=1" class="btn">LOGOUT</a>
+
+{% endblock %} {% block body %}
+
+<div class="dash">
+  {% include "partials/sidebar.html" %}
+  <main>
+    <div class="tab-bar">
+      <button class="tbn on" onclick="sw('feed', this)">📢 NEWS FEED</button>
+      <button class="tbn" onclick="sw('rescue', this)">🚁 RESCUERS</button>
+      <button class="tbn" onclick="sw('log', this)">🏥 MED &amp; SHELTER</button>
+      <button class="tbn" onclick="sw('sub', this)">📝 SUBMIT</button>
+    </div>
+
+    {% if message %}
+    <div style="padding: 10px 18px 0">{{ message | safe }}</div>
+    {% endif %}
+
+    <div class="tc on" id="tc-feed">{% include "partials/feed.html" %}</div>
+    <div class="tc" id="tc-rescue">{% include "partials/rescuers.html" %}</div>
+    <div class="tc" id="tc-log">{% include "partials/med_shelter.html" %}</div>
+    <div class="tc" id="tc-sub">{% include "partials/submit.html" %}</div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+<aside class="side">
+  <div class="sbox">
+    <div class="sbox-title">Overview</div>
+    <div class="stat-row">
+      <div class="stat"><span class="stat-n" style="color:var(--ac)">{{ disasters | length }}</span><div class="stat-l">Disasters</div></div>
+      <div class="stat"><span class="stat-n" style="color:var(--am)">{{ missing_persons | length }}</span><div class="stat-l">Missing</div></div>
+      <div class="stat"><span class="stat-n" style="color:#9b59b6">{{ victims | length }}</span><div class="stat-l">Victims</div></div>
+    </div>
+  </div>
+
+  <div class="sbox">
+    <div class="sbox-title">Active Shelters</div>
+    {% for shelter in shelters %}
+      <div class="srow">
+        <span>{{ shelter.shelter_name[:15] | e }}</span>
+        <span style="color:var(--gr);font-weight:700">{{ shelter.capacity | e }}</span>
+      </div>
+    {% else %}
+      <div style="color:var(--mu);font-size:.7rem">None yet</div>
+    {% endfor %}
+  </div>
+
+  <div class="sbox">
+    <div class="sbox-title">Your Roles</div>
+    {% for role in user_roles %}
+      <div class="role-tag">✦ {{ roles_map.get(role, role) | e }}</div>
+    {% endfor %}
+    {% if volunteer_team and 'normal_user' in user_roles and 'rescuer' not in user_roles %}
+      <div class="role-tag" style="color:var(--am)">🤝 Volunteer → {{ volunteer_team | e }}</div>
+    {% endif %}
+    {% if available_roles %}
+      <form method="post" class="role-add">
+        <select name="newrole">
+          <option value="">+ Add a role...</option>
+          {% for role in available_roles %}
+            <option value="{{ role }}">{{ roles_map[role] }}</option>
+          {% endfor %}
+        </select>
+        <button class="submit" name="addrole" value="1" style="padding:.3rem;font-size:.68rem;margin-top:.3rem">ADD ROLE</button>
+      </form>
+    {% endif %}
+  </div>
+</aside>

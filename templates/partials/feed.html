@@ -1,0 +1,33 @@
+{% if can.post %}
+<div class="qpost">
+  <form method="post">
+    <input type="hidden" name="f" value="post">
+    <input name="title" placeholder="📢 Post a quick update — what's happening?" required>
+    <textarea name="body" placeholder="Share more details..."></textarea>
+    <button class="qbtn" type="submit">POST →</button>
+    <div style="clear:both"></div>
+  </form>
+</div>
+{% endif %}
+
+<div class="ftabs">
+  <button class="ftab on" onclick="flt('',this)">All</button>
+  <button class="ftab" onclick="flt('post',this)">📢 Posts</button>
+  <button class="ftab" onclick="flt('disaster',this)">🌊 Disasters</button>
+  <button class="ftab" onclick="flt('missing',this)">🔍 Missing</button>
+  <button class="ftab" onclick="flt('victim',this)">🆘 Victims</button>
+</div>
+
+{% if feed_items %}
+  {% for item in feed_items %}
+    <div class="entry" data-type="{{ item.type }}">
+      <span class="badge" style="background:{{ item.color }}22;color:{{ item.color }};border:1px solid {{ item.color }}44">
+        {{ item.label }}
+      </span>
+      <div class="etitle">{{ item.title }}</div>
+      <div class="ebody" style="border-color:{{ item.color }}">{{ item.body }}</div>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="empty">📡 No reports yet. Use the SUBMIT tab!</div>
+{% endif %}

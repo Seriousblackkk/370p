@@ -1,0 +1,31 @@
+<div class="sec-head" style="border-top:none">⛺ Shelters</div>
+
+{% if shelters %}
+  {% for shelter in shelters %}
+    <div class="entry">
+      <span class="badge" style="background:rgba(0,217,139,.1);color:var(--gr);border:1px solid rgba(0,217,139,.3)">Shelter</span>
+      <div class="etitle">⛺ {{ shelter.shelter_name | e }}</div>
+      <span class="chip">📍 {{ (shelter.place_name or 'Unknown') | e }}</span>
+      <span class="chip">👥 {{ shelter.capacity | e }} cap</span>
+      {% if shelter.phones %}<span class="chip">📞 {{ shelter.phones | e }}</span>{% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="empty" style="padding:18px">No shelters yet.</div>
+{% endif %}
+
+<div class="sec-head">🏥 Medical Facilities</div>
+
+{% if medicals %}
+  {% for facility in medicals %}
+    <div class="entry">
+      <span class="badge" style="background:rgba(0,201,167,.1);color:var(--tl);border:1px solid rgba(0,201,167,.3)">Medical</span>
+      <div class="etitle">🏥 {{ facility.medical_name | e }}</div>
+      <span class="chip">📍 {{ (facility.place_name or 'Unknown') | e }}</span>
+      <span class="chip">{{ '🟢 24/7' if facility.support_24_7 else '🕐 Std Hours' }}</span>
+      {% if facility.phones %}<span class="chip">📞 {{ facility.phones | e }}</span>{% endif %}
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="empty" style="padding:18px">No medical facilities yet.</div>
+{% endif %}

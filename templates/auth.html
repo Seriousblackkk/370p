@@ -1,0 +1,54 @@
+{% extends "base.html" %} {% block nav_content %}
+
+<button class="btn" onclick="st('l')">LOGIN</button>
+<button class="btn hi" onclick="st('s')">SIGN UP</button>
+
+{% endblock %} {% block body %}
+
+<div class="auth-wrap">
+  <div class="auth">
+    <div class="auth-tabs">
+      <button class="atab on" id="atab-l" onclick="st('l')">LOGIN</button>
+      <button class="atab" id="atab-s" onclick="st('s')">SIGN UP</button>
+    </div>
+    <div class="auth-body">
+      {% if message %}{{ message | safe }}{% endif %}
+      <div class="pane on" id="pane-l">
+        <div class="auth-title">Welcome Back</div>
+        <form method="post">
+          <div class="fg"><label>Username</label><input name="username" required placeholder="Your username" /></div>
+          <div class="fg">
+            <label>Password</label><input name="password" type="password" required placeholder="Enter your password" />
+          </div>
+          <button class="submit" name="login" value="1">AUTHENTICATE &rarr;</button>
+        </form>
+      </div>
+      <div class="pane" id="pane-s">
+        <div class="auth-title">Create Account</div>
+        <form method="post">
+          <div class="fg">
+            <label>Username</label><input name="username" required placeholder="Choose a username" />
+          </div>
+          <div class="fg">
+            <label>Password</label><input name="password" type="password" required placeholder="Choose a password" />
+          </div>
+          <div class="fg">
+            <label>Primary Role</label>
+            <select name="role" required>
+              <option value="">— Select role —</option>
+              <option value="normal_user">Normal User</option>
+              <option value="shelteradmin">Shelter Admin</option>
+              <option value="medicaladmin">Medical Admin</option>
+              <option value="rescuer">Rescuer</option>
+            </select>
+          </div>
+          <button class="submit" name="signup" value="1">CREATE ACCOUNT &rarr;</button>
+        </form>
+        <p style="font-size: 0.68rem; color: var(--mu); margin-top: 0.8rem; text-align: center">
+          You can add more roles after logging in.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

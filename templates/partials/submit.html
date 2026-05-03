@@ -1,0 +1,195 @@
+<div class="sub-wrap">
+  <div class="sub-title">Submit a Report</div>
+  <div class="sub-sub">Only forms available for your role are shown.</div>
+  <div class="fsel">
+    {% if can.post %}
+      <button class="fchip" onclick="sf('fp',this)"><span>📢</span>QUICK POST</button>
+    {% endif %}
+    {% if can.disaster %}
+      <button class="fchip" onclick="sf('fd',this)"><span>🌊</span>DISASTER</button>
+    {% endif %}
+    {% if can.victim %}
+      <button class="fchip" onclick="sf('fv',this)"><span>🆘</span>VICTIM</button>
+    {% endif %}
+    {% if can.missing %}
+      <button class="fchip" onclick="sf('fm',this)"><span>🔍</span>MISSING</button>
+    {% endif %}
+    {% if can.rescuer %}
+      <button class="fchip" onclick="sf('fr',this)"><span>🚁</span>RESCUE TEAM</button>
+    {% endif %}
+    {% if can.shelter %}
+      <button class="fchip" onclick="sf('fs',this)"><span>⛺</span>SHELTER</button>
+    {% endif %}
+    {% if can.medical %}
+      <button class="fchip" onclick="sf('fme',this)"><span>🏥</span>MEDICAL</button>
+    {% endif %}
+    {% if can.volunteer %}
+      <button class="fchip" onclick="sf('fvol',this)"><span>🤝</span>VOLUNTEER</button>
+    {% endif %}
+  </div>
+
+  {% if can.post %}
+  <div class="subform" id="fp">
+    <h4 style="color:var(--bl)">📢 Post a Community Update</h4>
+    <form method="post">
+      <input type="hidden" name="f" value="post">
+      <div class="fg"><label>Title *</label><input name="title" placeholder="What's the update about?" required></div>
+      <div class="fg"><label>Details</label><textarea name="body" placeholder="Describe what's happening..."></textarea></div>
+      <button class="submit">PUBLISH UPDATE →</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if can.disaster %}
+  <div class="subform" id="fd">
+    <h4 style="color:var(--ac)">🌊 Report a Disaster</h4>
+    <form method="post">
+      <input type="hidden" name="f" value="disaster">
+      <div class="g2">
+        <div class="s2 fg"><label>Event Name *</label><input name="dname" placeholder="e.g. Downtown Flash Flood" required></div>
+        <div class="fg"><label>Disaster Type *</label><input name="type" placeholder="e.g. Flood, Earthquake" required></div>
+        <div class="fg"><label>Location *</label><input name="loc" placeholder="City or area" required></div>
+        <div class="s2 fg"><label>Description</label><textarea name="desc" placeholder="Severity, damage..."></textarea></div>
+      </div>
+      <button class="submit">REPORT DISASTER →</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if can.victim %}
+  <div class="subform" id="fv">
+    <h4 style="color:#9b59b6">🆘 Log a Victim</h4>
+    <form method="post">
+      <input type="hidden" name="f" value="victim">
+      <div class="g2">
+        <div class="s2 fg"><label>Full Name *</label><input name="name" required placeholder="Victim's name"></div>
+        <div class="fg"><label>Phone</label><input name="phone" placeholder="Optional"></div>
+        <div class="fg"><label>Current Location *</label><input name="loc" required placeholder="Where are they?"></div>
+        <div class="s2 fg">
+          <label>Assign Rescue Team</label>
+          <select name="team">
+            <option value="">— Unassigned —</option>
+            {% for team in rescue_teams %}
+              <option value="{{ team.team_name | e }}">{{ team.team_name | e }} — 📍 {{ (team.place_name or '?') | e }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <button class="submit">REGISTER VICTIM →</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if can.missing %}
+  <div class="subform" id="fm">
+    <h4 style="color:var(--am)">🔍 Report Missing Person</h4>
+    <form method="post">
+      <input type="hidden" name="f" value="missing">
+      <div class="g2">
+        <div class="s2 fg"><label>Full Name *</label><input name="name" required placeholder="Missing person's name"></div>
+        <div class="fg"><label>Your Phone</label><input name="phone" placeholder="So we can reach you"></div>
+        <div class="fg"><label>Last Seen *</label><input name="last_seen" required placeholder="e.g. Market St, yesterday 3pm"></div>
+        <div class="fg">
+          <label>Link to Disaster</label>
+          <select name="dis_id">
+            <option value="">— Not linked —</option>
+            {% for disaster in disasters %}
+              {% if disaster.disaster_name != 'Community Update' %}
+                <option value="{{ disaster.disaster_id | e }}">{{ disaster.custom_name | e }} — {{ disaster.disaster_name | e }} @ {{ (disaster.place_name or '?') | e }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </div>
+        <div class="fg">
+          <label>Assign Search Team</label>
+          <select name="team">
+            <option value="">— Unassigned —</option>
+            {% for team in rescue_teams %}
+              <option value="{{ team.team_name | e }}">{{ team.team_name | e }} — 📍 {{ (team.place_name or '?') | e }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <button class="submit">REPORT MISSING →</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if can.rescuer %}
+  <div class="subform" id="fr">
+    <h4 style="color:var(--am)">🚁 Register Rescue Team</h4>
+    <form method="post">
+      <input type="hidden" name="f" value="rescuer">
+      <div class="g2">
+        <div class="s2 fg"><label>Team Name *</label><input name="team" required placeholder="e.g. Alpha Search &amp; Rescue"></div>
+        <div class="fg"><label>Emergency Phone</label><input name="phone" placeholder="Team contact"></div>
+        <div class="fg"><label>Base Location *</label><input name="loc" required placeholder="Where is the team based?"></div>
+      </div>
+      <button class="submit">REGISTER TEAM →</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if can.shelter %}
+  <div class="subform" id="fs">
+    <h4 style="color:var(--gr)">⛺ Register Shelter</h4>
+    <form method="post">
+      <input type="hidden" name="f" value="shelter">
+      <div class="g2">
+        <div class="s2 fg"><label>Shelter Name *</label><input name="name" required placeholder="e.g. City High School"></div>
+        <div class="fg"><label>Capacity *</label><input name="cap" type="number" min="1" required placeholder="Max people"></div>
+        <div class="fg"><label>Contact Phone</label><input name="phone" placeholder="Optional"></div>
+        <div class="s2 fg"><label>Location *</label><input name="loc" required placeholder="Full address or area"></div>
+      </div>
+      <button class="submit">REGISTER SHELTER →</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if can.medical %}
+  <div class="subform" id="fme">
+    <h4 style="color:var(--tl)">🏥 Add Medical Facility</h4>
+    <form method="post">
+      <input type="hidden" name="f" value="medical">
+      <div class="g2">
+        <div class="s2 fg"><label>Facility Name *</label><input name="name" required placeholder="Hospital or clinic name"></div>
+        <div class="fg"><label>Emergency Phone</label><input name="phone" placeholder="Optional"></div>
+        <div class="fg"><label>Location *</label><input name="loc" required placeholder="Area or address"></div>
+        <div class="s2">
+          <label class="cbrow">
+            <input type="checkbox" name="sup" value="1">
+            <span style="font-size:.82rem;color:var(--mu);margin-left:4px">Operates 24/7</span>
+          </label>
+        </div>
+      </div>
+      <button class="submit" style="margin-top:.7rem">ADD FACILITY →</button>
+    </form>
+  </div>
+  {% endif %}
+
+  {% if can.volunteer %}
+  <div class="subform" id="fvol">
+    <h4 style="color:var(--am)">🤝 Volunteer for a Rescue Team</h4>
+    {% if volunteer_team %}
+      <div class="alert ok" style="margin-bottom:.8rem">🤝 Currently volunteering with: <strong>{{ volunteer_team | e }}</strong></div>
+    {% endif %}
+    {% if not rescue_teams %}
+      <div class="alert err">No rescue teams available yet.</div>
+    {% endif %}
+    <form method="post">
+      <input type="hidden" name="f" value="volunteer">
+      <div class="fg">
+        <label>Select Team *</label>
+        <select name="team" required>
+          <option value="">— Choose a team —</option>
+          {% for team in rescue_teams %}
+            <option value="{{ team.team_name | e }}">{{ team.team_name | e }} — 📍 {{ (team.place_name or '?') | e }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button class="submit" style="background:var(--am)">JOIN AS VOLUNTEER →</button>
+    </form>
+  </div>
+  {% endif %}
+
+</div>
